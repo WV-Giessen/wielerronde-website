@@ -1,0 +1,12 @@
+{
+  "intro": "Wij zijn met vijf vrienden uit Giessen. Elk jaar leggen we in september de Parallelweg plat voor een avond koers, midden op de jaarmarkt.",
+  "waarom": "Waarom we dit doen is eigenlijk simpel. Als je opgroeit in een dorp waar één keer per jaar het peloton langskomt, blijft dat hangen. We stonden er zelf als kind langs de kant, en nu staan onze eigen kinderen er.\n\nEen ronde organiseren is meer werk dan mensen denken. Vergunningen, dranghekken, verkeersregelaars, de KNWU-kalender, sponsoren zoeken. Maar als de laatste ronde ingaat en de hele straat staat te schreeuwen, is dat allemaal het waard.\n\nWe doen het zonder winstoogmerk. Wat er overblijft gaat naar de editie van volgend jaar.",
+  "mensen": [
+    { "naam": "Naam 1", "rol": "Voorzitter", "foto": "", "tekst": "Regelt de vergunningen en houdt contact met de gemeente. Reed zelf jaren bij de amateurs." },
+    { "naam": "Naam 2", "rol": "Penningmeester", "foto": "", "tekst": "Bewaakt de begroting en onderhoudt het contact met de sponsoren." },
+    { "naam": "Naam 3", "rol": "Parcours", "foto": "", "tekst": "Verantwoordelijk voor de opbouw, de hekken en de verkeersregelaars." },
+    { "naam": "Naam 4", "rol": "Wedstrijdzaken", "foto": "", "tekst": "Het aanspreekpunt voor de KNWU, de jury en de renners." },
+    { "naam": "Naam 5", "rol": "Communicatie", "foto": "", "tekst": "Houdt de website en Instagram bij, en schrijft de nieuwsberichten." }
+  ],
+  "slot": "Zin om mee te helpen? Een paar uur op een kruising of bij de inschrijftafel scheelt ons enorm. Laat het weten via het contactformulier."
+}

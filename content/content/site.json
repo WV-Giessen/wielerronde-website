@@ -1,0 +1,27 @@
+{
+  "editie": {
+    "jaar": "2027",
+    "datum": "2027-09-11T14:00:00",
+    "datumLang": "Zaterdag 11 september 2027",
+    "plaats": "Parallelweg, Giessen",
+    "start": "14.00 uur",
+    "nummer": "42e editie"
+  },
+  "balktekst": "Inschrijving geopend",
+  "links": {
+    "inschrijvenRonde": "https://mijn.knwu.nl/calendar/events/22348",
+    "inschrijvenDbr": "https://www.ready2race.nl/evenementen/rabo-dikke-banden-race-giessen-2026/deelnemen/",
+    "instagram": "https://www.instagram.com/wielerrondegiessen/",
+    "email": "info@wielerrondegiessen.nl"
+  },
+  "dbr": {
+    "leeftijd": "2 t/m 12 jaar",
+    "kosten": "Gratis",
+    "tekst": "Koersen op je eigen fiets, met je eigen dikke banden. Geen racefiets nodig, geen licentie, wel een helm. De allerjongsten beginnen met de Loopfietsenrace, daarna rijden de kinderen per leeftijdsgroep: 5-6, 7-8, 9-10 en 11-12 jaar. Elke deelnemer krijgt een startnummer en finisht op dezelfde streep als de grote renners."
+  },
+  "programmaNoot": "Programma op basis van de editie van 2026. De definitieve tijden volgen zodra de vergunning en de KNWU-kalender rond zijn.",
+  "kaart": {
+    "locatie": "Parallelweg, Twee Zalmenstraat, Giessen",
+    "zoom": "17"
+  }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sponsor worden — Wielerronde van Giessen</title>
+<meta name="description" content="Sponsorpakketten en veelgestelde vragen voor sponsoren van de Wielerronde van Giessen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="merk" href="index.html">Wielerronde <span>van Giessen</span></a>
+    <nav class="paginas" aria-label="Pagina's">
+      <a href="organisatie.html">Organisatie</a>
+      <a href="sponsoren.html" aria-current="page">Sponsor worden</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="sprongen" aria-label="Snel naar">
+  <div class="binnen">
+    <div class="rij">
+      <a class="sprong" href="index.html#programma">Programma</a>
+      <a class="sprong" href="index.html#dikkebanden">Dikke Banden Race</a>
+      <a class="sprong" href="index.html#weten">Praktisch</a>
+      <a class="sprong" href="index.html#parcours">Parcours</a>
+      <a class="sprong" href="index.html#uitslagen">Uitslagen</a>
+      <a class="sprong" href="index.html#nieuws">Nieuws</a>
+      <a class="sprong" href="index.html#sponsors">Sponsors</a>
+      <a class="sprong" href="index.html#contact">Contact</a>
+    </div>
+    <a class="knop" href="index.html#inschrijven">Inschrijven</a>
+  </div>
+</nav>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="paginakop">
+        <h1>Sponsor worden</h1>
+        <p class="intro" id="intro"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kop"><h2>De pakketten</h2><p>drie mogelijkheden</p></div>
+      <div class="pakketten" id="pakketten"></div>
+      <p class="voorbehoud">Iets anders voor ogen? We denken graag mee over een pakket op maat. De bedragen bespreken we persoonlijk.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kop"><h2>Veelgestelde vragen</h2></div>
+      <div class="weten" id="faq"></div>
+      <div class="slot" id="slot" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="waterkoe" src="images/koe.png" alt="">
+  <div class="wrap">
+    <img class="merkje" src="images/logo.png" alt="Wielerronde van Giessen">
+    <div>Parallelweg, Giessen</div>
+    <div><a id="footMail" href="#">—</a></div>
+    <div><a id="footIg" href="#" style="color:var(--oranje);font-weight:600">@wielerrondegiessen</a></div>
+    <div style="margin-top:20px;font-size:14px">Georganiseerd door vrijwilligers. © <span id="jaartal"></span></div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const ontsmet = t => String(t || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function alinea(t){
+  if (!t) return "";
+  return ontsmet(t).split(/\n\s*\n/).map(p => `<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
+}
+async function laad(pad){
+  try {
+    const a = await fetch(pad, { cache:"no-cache" });
+    if (!a.ok) throw new Error(a.status);
+    return await a.json();
+  } catch (e) { console.warn("Kon " + pad + " niet laden:", e.message); return null; }
+}
+async function voetvullen(){
+  const site = await laad("content/site.json");
+  if (!site) return;
+  if (site.editie) $("jaartal").textContent = site.editie.jaar;
+  if (site.links){
+    $("footMail").href = "mailto:" + site.links.email;
+    $("footMail").textContent = site.links.email;
+    $("footIg").href = site.links.instagram;
+  }
+}
+
+(async () => {
+  voetvullen();
+  const d = await laad("content/sponsorpagina.json");
+  if (!d){ $("intro").textContent = "De inhoud kon niet worden geladen."; return; }
+
+  $("intro").textContent = d.intro || "";
+
+  const pak = d.pakketten || [];
+  $("pakketten").innerHTML = pak.length
+    ? pak.map(p => `
+        <div class="pakket${p.uitgelicht ? " top" : ""}">
+          <h3>${ontsmet(p.naam)}</h3>
+          <ul>${String(p.voordelen || "").split(/\n/).filter(r => r.trim())
+            .map(r => `<li>${ontsmet(r.trim())}</li>`).join("")}</ul>
+        </div>`).join("")
+    : `<div class="leeg">Nog geen pakketten ingevoerd.</div>`;
+
+  const faq = d.faq || [];
+  $("faq").innerHTML = faq.length
+    ? faq.map((v, i) => `
+        <details${i === 0 ? " open" : ""}>
+          <summary>${ontsmet(v.vraag)}</summary>
+          <div class="tekst">${alinea(v.antwoord)}</div>
+        </details>`).join("")
+    : `<div class="leeg">Nog geen vragen ingevoerd.</div>`;
+
+  if (d.slot){ $("slot").hidden = false; $("slot").innerHTML = alinea(d.slot)
+    + `<a class="knop" href="index.html#contact">Neem contact op</a>`; }
+})();
+</script>
+</body>
+</html>
