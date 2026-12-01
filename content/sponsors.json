@@ -1,39 +1,9 @@
 {
-  "goud": [
-    {
-      "naam": "Den Doorn",
-      "logo": "/content/images/denDoorn-2.png"
-    },
-    {
-      "naam": "test 1",
-      "logo": "/content/images/denDoorn-2.png"
-    },
-    {
-      "naam": "test2",
-      "logo": "/content/images/e van wijk-3.png"
-    }
-  ],
-  "zilver": [
-    {
-      "naam": "E van Wijk",
-      "logo": "/content/images/e van wijk-3.png"
-    }
-  ],
+  "goud": [],
+  "zilver": [],
   "brons": [
-    {
-      "naam": "Brons 1"
-    },
-    {
-      "naam": "Brons 2"
-    },
-    {
-      "naam": "Brons 3"
-    },
-    {
-      "naam": "Brons 4"
-    },
-    {
-      "naam": "Brons 7"
-    }
+    { "naam": "Brons 1" }, { "naam": "Brons 2" }, { "naam": "Brons 3" },
+    { "naam": "Brons 4" }, { "naam": "Brons 5" }, { "naam": "Brons 6" },
+    { "naam": "Brons 7" }, { "naam": "Brons 8" }
   ]
 }

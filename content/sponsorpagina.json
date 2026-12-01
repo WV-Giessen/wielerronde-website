@@ -1,0 +1,55 @@
+{
+  "intro": "De Wielerronde van Giessen draait op vrijwilligers en op ondernemers uit de regio. Zonder sponsoren geen hekken, geen jury, geen prijzen en geen koers. Daar staat zichtbaarheid tegenover, op de dag zelf en het hele jaar door.",
+  "pakketten": [
+    {
+      "naam": "Goud",
+      "uitgelicht": true,
+      "voordelen": "Mogelijkheid tot ophangen spandoek met bedrijfslogo\nGroot logo op het podiumdoek\nLogo vermeld in het programmaboek\n6x omroepen van de bedrijfsnaam tijdens een race-onderdeel\n4x vermelding op onze social media\nLogo op het grote tv-scherm in de tent tijdens de Giessense Jaarmarkt, eventueel met advertentie of korte bedrijfsfilm van maximaal een minuut, zonder geluid"
+    },
+    {
+      "naam": "Zilver",
+      "uitgelicht": false,
+      "voordelen": "Mogelijkheid tot ophangen spandoek met bedrijfslogo\nMiddelgroot logo op het podiumdoek\nLogo vermeld in het programmaboek\n4x omroepen van de bedrijfsnaam tijdens een race-onderdeel\n2x vermelding op onze social media\nLogo op het grote tv-scherm in de tent tijdens de Giessense Jaarmarkt"
+    },
+    {
+      "naam": "Brons",
+      "uitgelicht": false,
+      "voordelen": "Klein logo op het podiumdoek\nLogo vermeld in het programmaboek\n2x omroepen van de bedrijfsnaam tijdens een race-onderdeel\n1x vermelding op onze social media"
+    }
+  ],
+  "faq": [
+    {
+      "vraag": "Wat kost een pakket?",
+      "antwoord": "De bedragen bespreken we graag persoonlijk. Neem contact op, dan sturen we het overzicht toe of komen we langs met een kop koffie."
+    },
+    {
+      "vraag": "Wat gebeurt er met het geld?",
+      "antwoord": "Alles gaat naar de organisatie van de ronde: vergunningen, dranghekken, de jury van de KNWU, EHBO, geluid en prijzen. De organisatie bestaat volledig uit vrijwilligers; niemand krijgt een vergoeding.\n\nWat aan het eind van het jaar overblijft, gaat naar de editie van volgend jaar."
+    },
+    {
+      "vraag": "Hoeveel mensen bereik ik?",
+      "antwoord": "De ronde valt samen met de Giessense Jaarmarkt, dus er staan de hele dag mensen langs het parcours en in de tent. Daarnaast bereikt de website het hele jaar door renners en bezoekers uit de regio.\n\nHier vullen we graag de aantallen van de vorige editie in."
+    },
+    {
+      "vraag": "Kan ik ook in natura sponsoren?",
+      "antwoord": "Zeker. We kunnen altijd materiaal, bloemen, prijzen voor de winnaars, hout, drukwerk of mankracht gebruiken. Neem contact op, dan kijken we wat er past."
+    },
+    {
+      "vraag": "Moet ik zelf een spandoek regelen?",
+      "antwoord": "Heb je er al een, dan hangen wij hem op. Heb je er geen, dan brengen we je graag in contact met een lokale drukker."
+    },
+    {
+      "vraag": "Wat heeft u van mij nodig?",
+      "antwoord": "Een logo in goede kwaliteit, bij voorkeur als PNG met transparante achtergrond of als vectorbestand. Dat gebruiken we voor de website, het programmaboek, het podiumdoek en het tv-scherm.\n\nVoor het goudpakket kun je daarnaast een advertentie of een korte bedrijfsfilm aanleveren."
+    },
+    {
+      "vraag": "Voor hoe lang leg ik mij vast?",
+      "antwoord": "Standaard voor één editie. Meerjarige afspraken zijn mogelijk en geven ons meer zekerheid bij de voorbereiding; daar maken we graag een afspraak over."
+    },
+    {
+      "vraag": "Wanneer moet ik het weten?",
+      "antwoord": "Hoe eerder hoe beter. Voor vermelding in het programmaboek en op het podiumdoek hebben we het logo ruim voor de zomer nodig. Later aanmelden kan nog steeds, maar dan lukt het drukwerk niet meer."
+    }
+  ],
+  "slot": "Interesse, of eerst een vraag? Stuur een bericht via het contactformulier. We nemen snel contact op en nemen het overzicht met bedragen dan mee."
+}
