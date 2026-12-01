@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="stijl.css?v=3">
 </head>
 <body>
 
@@ -53,6 +53,14 @@
     <div class="wrap">
       <div class="kop"><h2>Wie we zijn</h2></div>
       <div class="mensen" id="mensen"></div>
+    </div>
+  </section>
+
+  <section id="samenwerking">
+    <div class="wrap">
+      <div class="kop"><h2>Samenwerking</h2></div>
+      <div class="verhaal" id="samenwerking"></div>
+      <div class="partnerblok" id="partnerblok" hidden></div>
       <div class="slot" id="slot" hidden></div>
     </div>
   </section>
@@ -113,6 +121,19 @@ async function voetvullen(){
           <p>${ontsmet(p.tekst)}</p>
         </div>`).join("")
     : `<div class="leeg">Nog niemand ingevoerd.</div>`;
+
+  $("samenwerking").innerHTML = alinea(d.samenwerking);
+
+  /* logo van de technische partner, uit de algemene gegevens */
+  const site = await laad("content/site.json");
+  const pt = (site && site.partner) || {};
+  if (pt.naam || pt.logo){
+    const binnenkant = pt.logo ? `<img src="${pt.logo}" alt="${pt.naam || ""}">`
+                               : `<b>${ontsmet(pt.naam)}</b>`;
+    $("partnerblok").innerHTML = `<span style="font-weight:700;color:var(--grijs)">${ontsmet(pt.label || "Powered by")}</span>`
+      + (pt.link ? `<a href="${pt.link}" target="_blank" rel="noopener">${binnenkant}</a>` : binnenkant);
+    $("partnerblok").hidden = false;
+  }
 
   if (d.slot){ $("slot").hidden = false; $("slot").innerHTML = alinea(d.slot)
     + `<a class="knop" href="index.html#contact">Neem contact op</a>`; }
