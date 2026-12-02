@@ -6,22 +6,12 @@
 <title>Nieuws — Wielerronde van Giessen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css?v=4">
 </head>
 <body>
 
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="merk" href="index.html">Wielerronde <span>van Giessen</span></a>
-    <nav class="paginas" aria-label="Pagina's">
-      <a href="organisatie.html">Organisatie</a>
-      <a href="sponsoren.html">Sponsor worden</a>
-    </nav>
-  </div>
-</header>
-
-<nav class="sprongen" aria-label="Snel naar">
   <div class="binnen">
     <div class="rij">
       <a class="sprong" href="index.html#programma">Programma</a>
@@ -29,11 +19,20 @@
       <a class="sprong" href="index.html#weten">Praktisch</a>
       <a class="sprong" href="index.html#parcours">Parcours</a>
       <a class="sprong" href="index.html#uitslagen">Uitslagen</a>
-      <a class="sprong" href="index.html#nieuws" aria-current="true">Nieuws</a>
-      <a class="sprong" href="index.html#sponsors">Sponsors</a>
+      <a class="sprong" href="index.html#nieuws">Nieuws</a>
+      <a class="sprong" href="index.html#instagram">Instagram</a>
       <a class="sprong" href="index.html#contact">Contact</a>
     </div>
-    <a class="knop" href="index.html#inschrijven">Inschrijven</a>
+    <a class="knop" href="index.html#programma">Inschrijven</a>
+  </div>
+</header>
+
+<nav class="paginabalk" aria-label="Pagina's">
+  <div class="wrap">
+    <a class="thuis" href="index.html"><img class="merkje" src="images/logo.png" alt="Wielerronde van Giessen"></a>
+    <a class="paginaknop" href="organisatie.html">Organisatie</a>
+    <a class="paginaknop" href="jaarmarkt.html">Jaarmarkt</a>
+    <a class="paginaknop" href="sponsoren.html">Sponsoring</a>
   </div>
 </nav>
 
@@ -94,6 +93,7 @@ async function laad(pad){
 
   if (site){
     $("jaartal").textContent = site.editie ? site.editie.jaar : "";
+    if (site.logo) document.querySelectorAll("img.merkje").forEach(i => { i.src = site.logo; });
     if (site.links){
       $("footMail").href = "mailto:" + site.links.email;
       $("footMail").textContent = site.links.email;

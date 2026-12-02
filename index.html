@@ -7,26 +7,12 @@
 <meta name="description" content="De Wielerronde van Giessen tijdens de jaarmarkt: wedstrijden voor amateurs, masters, elite en jeugd, plus de Rabo Dikke Banden Race.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css?v=4">
 </head>
 <body>
 
-<div class="aankondiging">
-  <div class="wrap"><span id="balkLinks">—</span><span id="balkRechts">—</span></div>
-</div>
-
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="merk" href="index.html">Wielerronde <span>van Giessen</span></a>
-    <nav class="paginas" aria-label="Pagina's">
-      <a href="organisatie.html">Organisatie</a>
-      <a href="sponsoren.html">Sponsor worden</a>
-    </nav>
-  </div>
-</header>
-
-<nav class="sprongen" aria-label="Snel naar">
   <div class="binnen">
     <div class="rij">
       <a class="sprong" href="#programma">Programma</a>
@@ -36,39 +22,37 @@
       <a class="sprong" href="#uitslagen">Uitslagen</a>
       <a class="sprong" href="#nieuws">Nieuws</a>
       <a class="sprong" href="#instagram">Instagram</a>
-      <a class="sprong" href="#sponsors">Sponsors</a>
       <a class="sprong" href="#contact">Contact</a>
     </div>
-    <a class="knop" href="#inschrijven">Inschrijven</a>
+    <a class="knop" href="#programma">Inschrijven</a>
   </div>
-</nav>
+</header>
 
 <main id="top">
 
-<section class="hero" style="padding:0">
+<section class="hero">
   <div class="hero-foto" id="heroFoto"></div>
-  <div class="streek"></div>
-  <div class="wrap fotonoot">hier komt een foto van de koers</div>
+  <div class="groeneband"></div>
+  <div class="wrap paginaknoppen">
+    <a class="paginaknop" href="organisatie.html">Organisatie</a>
+    <a class="paginaknop" href="jaarmarkt.html">Jaarmarkt</a>
+    <a class="paginaknop" href="sponsoren.html">Sponsoring</a>
+  </div>
   <div class="wrap hero-in">
-    <h1 class="hero-logo"><img src="images/logo.png" alt="Wielerronde van Giessen"></h1>
-    <p class="editienr" id="editieNr"></p>
-    <hr class="streepje">
-    <p class="wanneer" id="wanneer">—</p>
-    <div class="acties" id="inschrijven">
-      <a class="knop" id="ctaRonde" href="#">Inschrijven wielerronde</a>
-      <a class="knop knop-licht" id="ctaDbr" href="#">Dikke Banden Race</a>
-    </div>
-    <p class="partner" id="partner" hidden></p>
+    <h1 class="hero-logo"><img id="heroLogo" src="images/logo.png" alt="Wielerronde van Giessen"></h1>
+    <p class="editieregel" id="editieregel"></p>
   </div>
 </section>
 
-<div class="aftellen">
-  <div class="zegel"><img src="images/koe.png" alt=""></div>
+<div class="infobalk">
   <div class="wrap">
-    <span class="label">NOG</span>
-    <span><b id="dDagen">—</b><span class="eenheid">dagen</span></span>
-    <span><b id="dUren">—</b><span class="eenheid">uur</span></span>
-    <span><b id="dMin">—</b><span class="eenheid">min</span></span>
+    <div class="teller">
+      <span class="label">nog</span>
+      <b id="dDagen">—</b><span class="eenheid">dagen</span>
+      <b id="dUren">—</b><span class="eenheid">uur</span>
+      <b id="dMin">—</b><span class="eenheid">min</span>
+    </div>
+    <p class="wanneer" id="wanneer">—</p>
   </div>
 </div>
 
@@ -210,7 +194,7 @@ const standaard = {
   site:{
     editie:{ jaar:"2027", datum:"2027-09-09T16:30:00", datumLang:"Donderdag 9 september 2027",
              plaats:"Parallelweg, Giessen", start:"16.30 uur" },
-    heroFoto:"", kaart:{ locatie:"", zoom:"16" }, partner:{},
+    heroFoto:"", logo:"", kaart:{ locatie:"", zoom:"16" }, partner:{},
     balktekst:"Inschrijving geopend",
     links:{ inschrijvenRonde:"#", inschrijvenDbr:"#",
             instagram:"https://www.instagram.com/wielerrondegiessen/",
@@ -236,6 +220,7 @@ const standaard = {
 };
 
 const $ = id => document.getElementById(id);
+const ontsmet = t => String(t || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 /* Grijs vakje met de naam erin, zolang er nog geen logo is. */
 function plaatshouder(naam, h){
@@ -298,33 +283,32 @@ function toon(inhoud){
   }
 
   /* Headerfoto uit het CMS. Zonder foto blijft de getekende achtergrond staan. */
-  const kop = inhoud.site.heroFoto;
-  if (kop){
-    $("heroFoto").style.background = `url("${kop}") center / cover no-repeat`;
-    const noot = document.querySelector(".fotonoot");
-    if (noot) noot.style.display = "none";
+  if (inhoud.site.heroFoto){
+    $("heroFoto").style.backgroundImage = `url("${inhoud.site.heroFoto}")`;
   }
 
-  $("editieNr").textContent = e.nummer || "";
+  /* Logo uit het CMS, met het meegeleverde bestand als terugval. */
+  if (inhoud.site.logo){
+    $("heroLogo").src = inhoud.site.logo;
+    document.querySelectorAll("img.merkje").forEach(i => { i.src = inhoud.site.logo; });
+  }
 
-  /* Powered by: logo van de technische partner, opent in een nieuw tabblad */
+  /* Editieregel: 42e editie · powered by WTC Maas-Waal */
   const pt = inhoud.site.partner || {};
+  const delen = [];
+  if (e.nummer) delen.push(ontsmet(e.nummer));
   if (pt.naam || pt.logo){
-    const binnenkant = pt.logo
-      ? `<img src="${pt.logo}" alt="${pt.naam || ""}">`
-      : `<span class="naam">${pt.naam}</span>`;
-    $("partner").innerHTML = `<span>${pt.label || "Powered by"}</span>`
-      + (pt.link
-          ? `<a href="${pt.link}" target="_blank" rel="noopener">${binnenkant}</a>`
-          : binnenkant);
-    $("partner").hidden = false;
+    const merk = pt.logo
+      ? `<img src="${pt.logo}" alt="${ontsmet(pt.naam || "")}" style="height:1.5em;vertical-align:-.4em">`
+      : ontsmet(pt.naam);
+    delen.push(`${ontsmet(pt.label || "powered by")} `
+      + (pt.link ? `<a href="${pt.link}" target="_blank" rel="noopener">${merk}</a>` : merk));
   }
+  $("editieregel").innerHTML = delen.join(" &nbsp;·&nbsp; ");
+
   $("wanneer").textContent = `${e.datumLang} · ${e.plaats} · eerste start ${e.start}`;
-  $("balkLinks").textContent = inhoud.site.balktekst || "";
-  $("balkRechts").textContent = e.datumLang.toLowerCase();
   $("jaartal").textContent = e.jaar;
-  $("ctaRonde").href = l.inschrijvenRonde;
-  $("ctaDbr").href = $("dbrKnop").href = l.inschrijvenDbr;
+  $("dbrKnop").href = l.inschrijvenDbr;
   $("footIg").href = l.instagram;
   $("mailLink").href = $("footMail").href = "mailto:" + l.email;
   $("mailLink").textContent = $("footMail").textContent = l.email;
@@ -346,10 +330,7 @@ function toon(inhoud){
   $("programmaLijst").innerHTML = inhoud.programma.map(r => `
     <div class="rij">
       <div class="tijd">${r.tijd}</div>
-      <div class="wie">
-        <h3>${r.titel}</h3>
-        ${r.meta ? `<div class="meta">${r.meta}</div>` : ""}
-      </div>
+      <div class="wie"><h3>${r.titel}</h3></div>
       ${r.inschrijflink
         ? `<a class="knop inschrijf" href="${r.inschrijflink}" target="_blank" rel="noopener">Inschrijven</a>`
         : ""}

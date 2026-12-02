@@ -1,0 +1,46 @@
+{
+  "intro": "De Wielerronde is onderdeel van de Giessense Mèrt, het dorpsfeest dat elke tweede vrijdag en zaterdag van september wordt gehouden.",
+  "tekst": "De Giessense Jaarmarkt bestaat uit drie dagen feest in en rond de feesttent aan de Parallelweg. Er is een warenmarkt, een rommelmarkt, kermis, oude ambachten, straattheater en elke avond live muziek.\n\nDe wielerronde vult de zaterdagmiddag, van de loopfietsjes van twee jaar tot de laatste derny-puntenkoers. Op donderdagavond is er de hardloopronde van Giessen.\n\nAlles wordt georganiseerd door Stichting Jaarmarkt Giessen, met vrijwilligers uit het dorp. Toegang tot het terrein is gratis.",
+  "noot": "Programma op basis van de editie van 2026. Het definitieve programma voor 2027 volgt via de website van de jaarmarkt.",
+  "link": "https://www.jaarmarkt-giessen.nl/",
+  "linktekst": "Bekijk het volledige programma op jaarmarkt-giessen.nl",
+  "dagen": [
+    {
+      "dag": "Donderdag",
+      "regels": [
+        { "tijd": "18.30", "titel": "Muziekvereniging Kunst en Vriendschap in sporthal De Jager" },
+        { "tijd": "18.30", "titel": "Hardlopen jeugd, per leeftijdsgroep" },
+        { "tijd": "19.00", "titel": "Opening van de jaarmarkt" },
+        { "tijd": "19.00", "titel": "Kermis geopend, tot middernacht" },
+        { "tijd": "20.00", "titel": "Hardlopen senioren, de ronde van Giessen" },
+        { "tijd": "20.00", "titel": "Feestavond, tot middernacht" },
+        { "tijd": "21.30", "titel": "Prijsuitreiking hardlopen" }
+      ]
+    },
+    {
+      "dag": "Vrijdag",
+      "regels": [
+        { "tijd": "09.00", "titel": "Feesttent open, tot 02.00 uur" },
+        { "tijd": "11.00", "titel": "Warenmarkt, tot 22.00 uur" },
+        { "tijd": "11.00", "titel": "Oude ambachten, tot 19.00 uur" },
+        { "tijd": "11.00", "titel": "Kermis, tot middernacht" },
+        { "tijd": "18.30", "titel": "Straattheater met de Altena Jazz Band" },
+        { "tijd": "20.00", "titel": "Feestavond, tot 02.00 uur" }
+      ]
+    },
+    {
+      "dag": "Zaterdag",
+      "regels": [
+        { "tijd": "08.00", "titel": "Rommelmarkt, tot 12.00 uur" },
+        { "tijd": "09.00", "titel": "Feesttent open, tot 02.00 uur" },
+        { "tijd": "10.00", "titel": "Warenmarkt, tot 19.00 uur" },
+        { "tijd": "11.00", "titel": "Ballonkunstenaar, tot 15.00 uur" },
+        { "tijd": "11.00", "titel": "Kermis, tot middernacht" },
+        { "tijd": "14.00", "titel": "Wielerronde van Giessen, van loopfietsrace tot derny's" },
+        { "tijd": "16.00", "titel": "Live muziek in de tent, tot 18.00 uur" },
+        { "tijd": "19.00", "titel": "Live muziek, tot 21.00 uur" },
+        { "tijd": "20.00", "titel": "Feestavond, tot 02.00 uur" }
+      ]
+    }
+  ]
+}

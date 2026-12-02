@@ -3,8 +3,12 @@ WIELERRONDE VAN GIESSEN — WEBSITE
 
 INHOUD VAN DEZE MAP
 -------------------
-index.html          De website zelf. De teksten staan hier niet meer
-                    in; die komen uit de map content/.
+index.html          De homepage.
+nieuws.html         Losse nieuwsberichten.
+organisatie.html    Pagina Organisatie.
+sponsoren.html      Pagina Sponsor worden.
+jaarmarkt.html      Pagina Jaarmarkt.
+stijl.css           De opmaak van alle pagina's.
 images/             Logo en embleem.
 
 sponsors/zilver/    Logo's van de zilversponsoren (nu nog leeg).
