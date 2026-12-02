@@ -31,10 +31,10 @@ img{max-width:100%}
 .nav{position:sticky;top:0;z-index:50;background:var(--groen-donker);color:#fff}
 .nav .binnen{display:flex;align-items:center;gap:12px;width:min(1120px,100% - 40px);
   margin-inline:auto;padding:13px 0}
-.nav .rij{flex:1 1 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+.nav .navrij{flex:1 1 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);
           mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
-.nav .rij::-webkit-scrollbar{display:none}
+.nav .navrij::-webkit-scrollbar{display:none}
 .nav .knop{flex:0 0 auto}
 .sprong{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 17px;
   border:2px solid rgba(255,255,255,.26);border-radius:999px;color:#CDE6D0;background:transparent;
@@ -50,21 +50,6 @@ img{max-width:100%}
 .knop-licht{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
 .knop-licht:hover{background:rgba(255,255,255,.14);color:#fff}
 
-.sprongen{position:sticky;top:57px;z-index:49;border-bottom:1px solid var(--lijn);
-  background:var(--papier);background-image:none}
-.sprongen .binnen{display:flex;align-items:center;gap:12px;width:min(1120px,100% - 40px);
-  margin-inline:auto;padding:12px 0;background:none}
-.sprongen .rij{flex:1 1 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);
-          mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
-.sprongen .rij::-webkit-scrollbar{display:none}
-.sprongen .knop{flex:0 0 auto}
-.sprong{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 16px;
-  border:0;border-radius:999px;color:var(--inkt);background:#E4E9EE;
-  transition:background .2s,color .2s}
-.sprong:hover{background:#DCE3EA;color:var(--oranje-diep)}
-.sprong[aria-current="true"]{background:var(--diep);color:#fff}
-
 .hero{position:relative;overflow:hidden;background:var(--nacht);color:#fff;isolation:isolate}
 .hero-foto{position:absolute;inset:-14% 0;z-index:0;
   background:
@@ -76,7 +61,7 @@ img{max-width:100%}
   background:linear-gradient(to bottom,rgba(6,24,40,0) 40%,rgba(6,24,40,.55) 100%)}
 /* groene band met patroon, lost naar rechts op in de foto */
 .groeneband{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none;
-  height:clamp(140px,22vw,215px);
+  height:clamp(118px,19vw,178px);
   background:
     repeating-linear-gradient(118deg,rgba(198,226,201,.20) 0 3px,transparent 3px 15px),
     repeating-linear-gradient(118deg,rgba(198,226,201,.30) 0 7px,transparent 7px 90px),
@@ -91,15 +76,19 @@ img{max-width:100%}
   box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .2s,background .2s}
 .paginaknop:hover{transform:translateY(-2px);background:#F2F6F3}
 .paginaknop[aria-current="page"]{background:var(--oranje);color:var(--diep)}
-.hero-in{position:relative;z-index:2;padding:84px 0 96px}
-.hero-logo{margin:0 0 20px}
-.hero-logo img{width:min(100%,660px);filter:drop-shadow(0 10px 26px rgba(0,0,0,.45))}
+.hero-in{position:relative;z-index:2;padding:58px 0 62px}
+.hero-logo{margin:0 0 16px}
+.hero-logo img{width:min(100%,560px);filter:drop-shadow(0 10px 26px rgba(0,0,0,.45))}
 .editieregel{font-weight:600;font-size:clamp(15px,3.6vw,20px);color:#DCECDD;margin:0}
 .editieregel a{color:#fff;text-decoration:none;border-bottom:2px solid var(--oranje);padding-bottom:1px}
 .editieregel a:hover{border-bottom-color:#fff}
-@media(max-width:720px){
+/* smaller dan dit passen logo en paginaknoppen niet naast elkaar */
+@media(max-width:1000px){
   .paginaknoppen{justify-content:flex-start}
-  .hero-in{padding:118px 0 70px}
+  .hero-in{padding:100px 0 50px}
+}
+@media(max-width:620px){
+  .hero-in{padding:98px 0 42px}
   .paginaknop{font-size:14px;padding:9px 16px}
 }
 
@@ -108,7 +97,7 @@ img{max-width:100%}
   background-color:var(--groen);
   background-image:repeating-linear-gradient(118deg,rgba(198,226,201,.14) 0 4px,transparent 4px 26px);
   clip-path:polygon(0 46px,100% 0,100% 100%,0 100%)}
-.infobalk .wrap{display:flex;flex-direction:column;gap:16px;padding:68px 0 28px}
+.infobalk .wrap{display:flex;flex-direction:column;gap:14px;padding:58px 0 24px}
 .infobalk .teller{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px}
 .infobalk .teller .label{font-weight:600;font-size:16px;color:var(--groen-zacht);margin-right:14px}
 .infobalk .teller b{font-family:var(--display);font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1}
@@ -116,7 +105,7 @@ img{max-width:100%}
 .infobalk .wanneer{font-weight:600;font-size:clamp(15px,3.6vw,21px);margin:0}
 @media(min-width:820px){
   .infobalk .teller{align-self:flex-end}
-  .infobalk .wrap{padding-top:54px}
+  .infobalk .wrap{padding-top:44px}
 }
 
 .partner{display:flex;align-items:center;gap:12px;margin:30px 0 0;font-size:13px;font-weight:700;
